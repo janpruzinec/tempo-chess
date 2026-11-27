@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+cache*/
+site/
+data*.json
+notes*.json
+goals*.json
+coaches.json
+tempo.local.json
+contact.txt
+*.log
+dist/

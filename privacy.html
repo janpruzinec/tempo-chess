@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b2a1e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1e15" media="(prefers-color-scheme: dark)">
+<meta name="description" content="How Tempo handles data.">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<title>Privacy · Tempo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --piece:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='13 6 38 51'%3E%3Cg stroke='%232b1d14' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='32' cy='15.5' r='7' fill='%235a3d27'/%3E%3Cpath d='M20 24.5Q32 22 44 24.5Q44 27 36.5 35Q44 43 44 46Q32 48.5 20 46Q20 43 27.5 35Q20 27 20 24.5Z' fill='%235a3d27'/%3E%3Cpath d='M26 44Q32 38 32 36Q32 38 38 44Q32 45 26 44Z' fill='%23e9b866' stroke-width='2'/%3E%3Crect x='15.5' y='46.5' width='33' height='8.5' rx='4.25' fill='%235a3d27'/%3E%3C/g%3E%3Ccircle cx='29.5' cy='13' r='2.2' fill='%23fbf3e4' opacity='.85'/%3E%3C/svg%3E");
+  --bg:#efe6d6;--surface:#fbf7ef;--surface-2:#efe7d8;--surface-3:#e6dcc9;
+  --line:#e3d9c8;--line-2:#d3c6b0;
+  --ink:#2b2520;--ink-2:#4f463d;--ink-3:#7a6f62;
+  --accent:#2f6b4f;--accent-ink:#fbf8f2;--accent-tint:#2f6b4f14;
+  --good:#2f6b4f;--bad:#b23a30;
+  --c-brilliant:#1f8a8a;--c-best:#4e8a3a;--c-inaccuracy:#c99a2e;--c-mistake:#c46a2b;--c-blunder:#b23a30;
+  --glass:rgba(255,250,240,.55);--glass-edge:rgba(255,255,255,.6);
+  --btn-bg:linear-gradient(180deg,rgba(255,253,248,.92),rgba(250,243,231,.7));--btn-line:rgba(120,90,50,.18);
+  --btn-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(60,40,20,.12),0 6px 14px -8px rgba(60,40,20,.35);
+  --btn-shadow-press:inset 0 1px 0 rgba(255,255,255,.6),0 0 1px rgba(60,40,20,.25);
+  --pri-bg:linear-gradient(180deg,#3c8661,#2c654a);--pri-ink:#fff;--pri-line:#285d45;
+  --blob1:#ead1a6;--blob2:#dbe4cc;
+  --hero-a:#3b2a1e;--hero-b:#5e4129;--hero-glow:#8a6440;--hero-ink:#f8efdd;--hero-mute:#dcc9a9;
+  --orn-filter:none;
+  --panel-grad:linear-gradient(180deg,#fdf9f2 0%,#f8f1e5 100%);--panel-line:#e6d9c2;
+  --panel-shadow:0 1px 2px #0001,0 8px 24px #3b2a1e14;
+  --code-bg:#2b2520;--code-ink:#f3ead9;
+  --sq-l:#eedcbc;--sq-d:#b48a63;--sq-hl:rgba(205,170,60,.45);--wood-a:#7a5537;--wood-b:#4c3322;--btn-edge:#1d4433;--nav-acc:#9ed6b3;
+  --c-great:#3e6fa3;--c-good:#7a9a5a;
+  --i-stroke:#2b1d14;--i-green:#3c8661;--i-honey:#e9b866;--i-cream:#fbf3e4;--i-walnut:#5a3d27;--i-shadow:rgba(60,40,20,.13);
+  --r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;
+  --serif:"Fraunces",ui-serif,Georgia,serif;
+  --sans:"Manrope",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#2c2a27;--surface:#363330;--surface-2:#3e3a36;--surface-3:#47423d;
+  --line:#46413b;--line-2:#56504a;
+  --ink:#f1e8d8;--ink-2:#d6cab6;--ink-3:#ada18e;
+  --accent:#6fae8c;--accent-ink:#1c1915;--accent-tint:#6fae8c1f;
+  --good:#6fae8c;--bad:#e06a5e;
+  --c-brilliant:#4fc1be;--c-best:#86bf6e;--c-inaccuracy:#e2bc5c;--c-mistake:#e39456;--c-blunder:#e06a5e;
+  --glass:rgba(48,38,30,.55);--glass-edge:rgba(255,240,220,.14);
+  --btn-bg:linear-gradient(180deg,rgba(255,240,220,.12),rgba(255,240,220,.05));--btn-line:rgba(255,240,220,.14);
+  --btn-shadow:inset 0 1px 0 rgba(255,240,220,.16),0 1px 2px rgba(0,0,0,.3),0 6px 14px -8px rgba(0,0,0,.6);
+  --btn-shadow-press:inset 0 1px 0 rgba(255,240,220,.1),0 0 1px rgba(0,0,0,.4);
+  --pri-bg:linear-gradient(180deg,#4f9a75,#3c7d5e);--pri-ink:#fff;--pri-line:#356f53;
+  --blob1:#3a2e22;--blob2:#2a3129;
+  --hero-a:#2a1e15;--hero-b:#4a3421;--hero-glow:#6b4a2e;--hero-ink:#f6ead4;--hero-mute:#d0bb98;
+  --orn-filter:drop-shadow(0 0 .6px #f1e8d8) drop-shadow(0 0 .6px #f1e8d8);
+  --panel-grad:linear-gradient(180deg,#3a3733 0%,#34312d 100%);--panel-line:#4a4540;
+  --panel-shadow:0 1px 2px #0003,0 10px 26px #0005;
+  --code-bg:#1f1c19;--code-ink:#f1e8d8;
+  --sq-l:#d9c3a0;--sq-d:#8f6a4c;--wood-a:#6a4a30;--wood-b:#3a2819;--btn-edge:#2a5a43;
+  --c-great:#7fa6d6;--c-good:#a3c08a;--i-shadow:rgba(0,0,0,.3);--i-cream:#f6ead4;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#2c2a27;--surface:#363330;--surface-2:#3e3a36;--surface-3:#47423d;
+  --line:#46413b;--line-2:#56504a;
+  --ink:#f1e8d8;--ink-2:#d6cab6;--ink-3:#ada18e;
+  --accent:#6fae8c;--accent-ink:#1c1915;--accent-tint:#6fae8c1f;
+  --good:#6fae8c;--bad:#e06a5e;
+  --c-brilliant:#4fc1be;--c-best:#86bf6e;--c-inaccuracy:#e2bc5c;--c-mistake:#e39456;--c-blunder:#e06a5e;
+  --glass:rgba(48,38,30,.55);--glass-edge:rgba(255,240,220,.14);
+  --btn-bg:linear-gradient(180deg,rgba(255,240,220,.12),rgba(255,240,220,.05));--btn-line:rgba(255,240,220,.14);
+  --btn-shadow:inset 0 1px 0 rgba(255,240,220,.16),0 1px 2px rgba(0,0,0,.3),0 6px 14px -8px rgba(0,0,0,.6);
+  --btn-shadow-press:inset 0 1px 0 rgba(255,240,220,.1),0 0 1px rgba(0,0,0,.4);
+  --pri-bg:linear-gradient(180deg,#4f9a75,#3c7d5e);--pri-ink:#fff;--pri-line:#356f53;
+  --blob1:#3a2e22;--blob2:#2a3129;
+  --hero-a:#2a1e15;--hero-b:#4a3421;--hero-glow:#6b4a2e;--hero-ink:#f6ead4;--hero-mute:#d0bb98;
+  --orn-filter:drop-shadow(0 0 .6px #f1e8d8) drop-shadow(0 0 .6px #f1e8d8);
+  --panel-grad:linear-gradient(180deg,#3a3733 0%,#34312d 100%);--panel-line:#4a4540;
+  --panel-shadow:0 1px 2px #0003,0 10px 26px #0005;
+  --code-bg:#1f1c19;--code-ink:#f1e8d8;
+  --sq-l:#d9c3a0;--sq-d:#8f6a4c;--wood-a:#6a4a30;--wood-b:#3a2819;--btn-edge:#2a5a43;
+  --c-great:#7fa6d6;--c-good:#a3c08a;--i-shadow:rgba(0,0,0,.3);--i-cream:#f6ead4;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.col{max-width:680px}
+@media(max-width:760px){.wrap{padding:0 16px}body{font-size:16px}}
+.hero{background:linear-gradient(160deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);padding:24px 0 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:600 22px/1 var(--serif);color:var(--hero-ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.back{color:var(--hero-ink);text-decoration:none;font-size:14px;font-weight:600;height:36px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;background:rgba(255,240,220,.08);border:1px solid rgba(255,240,220,.2)}
+.hero h1{font:600 56px/1.04 var(--serif);letter-spacing:-.025em;margin:48px 0 0}
+.hero .upd{color:var(--hero-mute);font-size:15px;margin:14px 0 0}
+@media(max-width:760px){.hero{padding:20px 0 36px}.hero h1{font-size:40px;margin-top:36px}}
+main{padding-top:24px}
+.lead{font-size:19px;color:var(--ink);margin:32px 0 0}
+h2{font:600 28px/1.2 var(--serif);letter-spacing:-.015em;margin:56px 0 12px}
+@media(max-width:760px){h2{font-size:24px;margin-top:44px}.lead{font-size:17px}}
+p,li{color:var(--ink-2)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:0 0 8px;padding-left:4px}
+li::marker{color:var(--accent)}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--accent);text-underline-offset:3px}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9em;background:var(--surface-2);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.kv{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.kv li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+.kv li b{font-weight:600}
+@media(max-width:600px){.kv li{grid-template-columns:1fr}}
+.note{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:15px}
+footer{margin-top:72px;padding:24px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink-3);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer nav{display:flex;gap:6px;flex-wrap:wrap}
+footer a{color:var(--ink-2);text-decoration:none;font-weight:600}
+footer a[aria-current]{color:var(--ink-3);font-weight:500}
+@media(hover:hover){footer a:hover{color:var(--accent)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="../logo.svg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='static/logo.svg'">Tempo</a>
+    <a class="back" href="./">Back to Tempo</a>
+  </div>
+  <div class="col"><h1>Privacy</h1><p class="upd">Last updated: 27 November 2026</p></div>
+</div></header>
+<main class="wrap"><div class="col">
+<p class="lead">Tempo is a free, non-commercial hobby project. This page explains what data it uses and why. No analytics, no ads, no tracking, and we never sell data.</p>
+
+<h2>Two ways to use Tempo</h2>
+<ul>
+<li><b>The run-it-yourself kit.</b> Everything runs on your own Mac. We receive nothing. The kit fetches only your public games from the Chess.com Published-Data API.</li>
+<li><b>Hosted dashboards (invite only).</b> For a few friends, we host the dashboard. Their public Chess.com game data and the Stockfish analysis of it are stored on our server so we can show their dashboard.</li>
+</ul>
+
+<h2>What data is processed</h2>
+<ul class="kv">
+<li><b>Chess.com username and public games</b><span>Taken from Chess.com's public API. Used to build your analysis.</span></li>
+<li><b>Analysis</b><span>Move labels, statistics and puzzles derived from your public games.</span></li>
+<li><b>One login cookie</b><span>Hosted dashboards only. Holds a hashed key of your access code, lasts 1 year, and is needed to sign in. It is not used for tracking.</span></li>
+<li><b>Settings and puzzle progress</b><span>Stored only in your own browser (localStorage). We never receive them.</span></li>
+<li><b>Server access logs</b><span>Include your IP address. Kept for security and abuse protection; repeated wrong access codes can block an IP for 1 hour. Logs rotate automatically and are kept for up to 14 days.</span></li>
+</ul>
+
+<h2>Services involved</h2>
+<p>Requests to the hosted site pass through Cloudflare (proxy and CDN) to a server hosted on Oracle Cloud Infrastructure. Pages currently load fonts from Google Fonts and two scripts from cdnjs (run by Cloudflare), so those services see your IP address when your browser fetches them.</p>
+
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete the data we hold about you. Email CONTACT_EMAIL. If you have a hosted dashboard, you can ask us to delete it and its data at any time.</p>
+
+<h2>Chess.com</h2>
+<p>Tempo is not affiliated with, endorsed by or sponsored by Chess.com. “Chess.com” is a trademark of its owner and is used here only to describe compatibility.</p>
+
+<p class="note">Written in plain language for a small hobby project. Questions: CONTACT_EMAIL.</p>
+</div>
+<footer><span>Not affiliated with Chess.com.</span><nav aria-label="Legal"><a href="privacy.html" aria-current="page">Privacy</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms</a> <span aria-hidden="true">·</span> <a href="about.html">About</a></nav></footer>
+</main>
+</body>
+</html>

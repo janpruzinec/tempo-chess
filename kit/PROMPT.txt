@@ -1,0 +1,1 @@
+Set up Tempo for my Chess.com account. Follow CLAUDE.md in this folder: install what's needed, analyse my games with Stockfish, and open my dashboard. My Chess.com username is: <YOUR USERNAME>

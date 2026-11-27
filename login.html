@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tempo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3b2a1e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23211f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tempo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* same tokens as the app (template.html) */
+:root{color-scheme:light;--surface-2:#efe7d8;--bg:#efe6d6;--ink:#2b2520;--ink-3:#7a6f62;--line-2:#d3c6b0;--accent:#2f6b4f;--bad:#b23a30;--blob1:#ead1a6;--blob2:#dbe4cc;
+  --glass:rgba(255,250,240,.55);--glass-edge:rgba(255,255,255,.6);--glass-hi:rgba(255,255,255,.7);
+  --glass-shadow:0 1px 1px rgba(60,40,20,.04),0 8px 24px rgba(60,40,20,.12),0 24px 48px -24px rgba(60,40,20,.22);
+  --serif:"Fraunces",ui-serif,Georgia,serif;--sans:"Manrope",-apple-system,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface-2:#3e3a36;--bg:#2c2a27;--ink:#f1e8d8;--ink-3:#ada18e;--line-2:#56504a;--accent:#6fae8c;--bad:#e06a5e;--blob1:#3a2e22;--blob2:#2a3129;
+  --glass:rgba(48,38,30,.55);--glass-edge:rgba(255,240,220,.14);--glass-hi:rgba(255,240,220,.16);
+  --glass-shadow:0 1px 1px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:radial-gradient(45% 35% at 8% 0%,var(--blob1),transparent 70%),radial-gradient(40% 35% at 100% 35%,var(--blob2),transparent 70%),var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{min-height:100%;display:grid;justify-items:center;align-content:start;padding:calc(max(24px,env(safe-area-inset-top)) + 12vh) 16px max(24px,env(safe-area-inset-bottom))}
+.box{width:100%;max-width:340px;text-align:center;padding:28px 20px 16px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+.mark{display:block;width:64px;height:64px;margin:0 auto 16px;border-radius:18px;box-shadow:0 2px 8px #3b2a1e26}
+h1{font:600 30px/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 6px}
+p{color:var(--ink-3);margin:0 0 18px;font-size:15px}
+.code{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.code input{width:56px;height:60px;min-height:44px;text-align:center;font:600 28px var(--serif);color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;outline:none;caret-color:var(--accent);transition:box-shadow .15s,border-color .15s}
+.code input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.msg{min-height:22px;font-size:14px;color:var(--bad)}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="box">
+    <img class="mark" src="logo.svg" alt="" width="64" height="64">
+    <h1>Tempo</h1>
+    <p>Enter your code</p>
+    <form id="f" autocomplete="off">
+      <div class="code" id="code">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autofocus>
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+      </div>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+  <p style="position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;margin:0;font-size:13px"><a href="/start/privacy.html" style="color:inherit;opacity:.6;text-decoration:none">Privacy</a> <span style="opacity:.35">·</span> <a href="/start/" style="color:inherit;opacity:.6;text-decoration:none">About Tempo</a></p>
+</main>
+<script>
+const ins=[...document.querySelectorAll('.code input')],msg=document.getElementById('msg'),box=document.getElementById('code');
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}
+async function tryCode(){const code=ins.map(i=>i.value).join('');if(code.length<4)return;
+  // each profile lives in its own folder (/ for the owner, /<name>/ for invited players) with its own code
+  const base=location.pathname.replace(/[^/]*$/,''),prof=base.replace(/\//g,'');
+  const key=await sha('chess-notebook:'+prof+code);
+  const r=await fetch('check',{headers:{'X-Key':key},cache:'no-store'});
+  if(r.status===204){document.cookie=`${prof?prof+'_key':'chess_key'}=${key}; Max-Age=${365*86400}; Path=${base}; Secure; SameSite=Lax`;location.replace(base);return}
+  msg.textContent=r.status===403||r.status===429?'Too many tries. Locked for an hour.':'Wrong code.';
+  box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');ins.forEach(i=>i.value='');ins[0].focus()}
+ins.forEach((inp,i)=>{
+  inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&i<3)ins[i+1].focus();tryCode()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i)ins[i-1].focus()});
+  inp.addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((c,k)=>ins[k]&&(ins[k].value=c));tryCode()});
+});
+</script>
+</body>
+</html>
