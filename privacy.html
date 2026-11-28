@@ -9,6 +9,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <title>Privacy · Tempo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
@@ -130,7 +132,7 @@ footer a[aria-current]{color:var(--ink-3);font-weight:500}
     <a class="brand" href="./"><img src="../logo.svg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='static/logo.svg'">Tempo</a>
     <a class="back" href="./">Back to Tempo</a>
   </div>
-  <div class="col"><h1>Privacy</h1><p class="upd">Last updated: 27 November 2026</p></div>
+  <div class="col"><h1>Privacy</h1><p class="upd">Last updated: 28 November 2026</p></div>
 </div></header>
 <main class="wrap"><div class="col">
 <p class="lead">Tempo is a free, non-commercial hobby project. This page explains what data it uses and why. No analytics, no ads, no tracking, and we never sell data.</p>
@@ -143,15 +145,16 @@ footer a[aria-current]{color:var(--ink-3);font-weight:500}
 
 <h2>What data is processed</h2>
 <ul class="kv">
-<li><b>Chess.com username and public games</b><span>Taken from Chess.com's public API. Used to build your analysis.</span></li>
+<li><b>Chess.com username and public games</b><span>Taken from Chess.com’s public API. Used to build your analysis.</span></li>
 <li><b>Analysis</b><span>Move labels, statistics and puzzles derived from your public games.</span></li>
 <li><b>One login cookie</b><span>Hosted dashboards only. Holds a hashed key of your access code, lasts 1 year, and is needed to sign in. It is not used for tracking.</span></li>
-<li><b>Settings and puzzle progress</b><span>Stored only in your own browser (localStorage). We never receive them.</span></li>
-<li><b>Server access logs</b><span>Include your IP address. Kept for security and abuse protection; repeated wrong access codes can block an IP for 1 hour. Logs rotate automatically and are kept for up to 14 days.</span></li>
+<li><b>Synced progress and settings</b><span>Hosted dashboards only. Your puzzle progress and app settings are stored on our server, per profile, so they follow you between devices. In the kit they stay in your own browser (localStorage).</span></li>
+<li><b>Notification subscriptions</b><span>Hosted dashboards only. Stored only if you turn notifications on, and deleted when you turn them off. A subscription is an address at your browser’s push service (Apple, Google, Mozilla or Microsoft) that lets us send your weekly or daily reminders; it contains no name or email.</span></li>
+<li><b>Server access logs</b><span>Include your IP address. Kept for security and abuse protection; repeated wrong access codes can block an IP for 1 hour and pause sign-in to that dashboard for 15 minutes. Logs rotate automatically and are kept for up to 14 days.</span></li>
 </ul>
 
 <h2>Services involved</h2>
-<p>Requests to the hosted site pass through Cloudflare (proxy and CDN) to a server hosted on Oracle Cloud Infrastructure. Pages currently load fonts from Google Fonts and two scripts from cdnjs (run by Cloudflare), so those services see your IP address when your browser fetches them.</p>
+<p>Requests to the hosted site pass through Cloudflare (proxy and CDN) to a server hosted on Oracle Cloud Infrastructure. Pages currently load fonts from Google Fonts, two scripts from cdnjs (run by Cloudflare) and the Stockfish engine for live analysis from unpkg, so those services see your IP address when your browser fetches them. Notifications, if you turn them on, are delivered through your browser’s push service.</p>
 
 <h2>Your rights</h2>
 <p>You can ask to see, correct or delete the data we hold about you. Email CONTACT_EMAIL. If you have a hosted dashboard, you can ask us to delete it and its data at any time.</p>

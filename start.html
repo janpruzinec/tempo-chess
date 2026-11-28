@@ -9,6 +9,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <title>Tempo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
@@ -26,7 +28,7 @@
   --btn-bg:linear-gradient(180deg,rgba(255,253,248,.92),rgba(250,243,231,.7));--btn-line:rgba(120,90,50,.18);
   --btn-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(60,40,20,.12),0 6px 14px -8px rgba(60,40,20,.35);
   --btn-shadow-press:inset 0 1px 0 rgba(255,255,255,.6),0 0 1px rgba(60,40,20,.25);
-  --pri-bg:linear-gradient(180deg,#3c8661,#2c654a);--pri-ink:#fff;--pri-line:#285d45;
+  --pri-bg:#33251b;--pri-ink:#f6ecd9;--pri-line:#33251b;--pri-press:#241a13;--pri-dis:#d9ccb8;--pri-dis-ink:#9c8b77;
   --blob1:#ead1a6;--blob2:#dbe4cc;
   --hero-a:#3b2a1e;--hero-b:#5e4129;--hero-glow:#8a6440;--hero-ink:#f8efdd;--hero-mute:#dcc9a9;
   --orn-filter:none;
@@ -52,7 +54,7 @@
   --btn-bg:linear-gradient(180deg,rgba(255,240,220,.12),rgba(255,240,220,.05));--btn-line:rgba(255,240,220,.14);
   --btn-shadow:inset 0 1px 0 rgba(255,240,220,.16),0 1px 2px rgba(0,0,0,.3),0 6px 14px -8px rgba(0,0,0,.6);
   --btn-shadow-press:inset 0 1px 0 rgba(255,240,220,.1),0 0 1px rgba(0,0,0,.4);
-  --pri-bg:linear-gradient(180deg,#4f9a75,#3c7d5e);--pri-ink:#fff;--pri-line:#356f53;
+  --pri-bg:#efe3cf;--pri-ink:#221a14;--pri-line:#efe3cf;--pri-press:#ddd0ba;--pri-dis:#3e3a36;--pri-dis-ink:#7d7366;
   --blob1:#3a2e22;--blob2:#2a3129;
   --hero-a:#2a1e15;--hero-b:#4a3421;--hero-glow:#6b4a2e;--hero-ink:#f6ead4;--hero-mute:#d0bb98;
   --orn-filter:drop-shadow(0 0 .6px #f1e8d8) drop-shadow(0 0 .6px #f1e8d8);
@@ -74,7 +76,7 @@
   --btn-bg:linear-gradient(180deg,rgba(255,240,220,.12),rgba(255,240,220,.05));--btn-line:rgba(255,240,220,.14);
   --btn-shadow:inset 0 1px 0 rgba(255,240,220,.16),0 1px 2px rgba(0,0,0,.3),0 6px 14px -8px rgba(0,0,0,.6);
   --btn-shadow-press:inset 0 1px 0 rgba(255,240,220,.1),0 0 1px rgba(0,0,0,.4);
-  --pri-bg:linear-gradient(180deg,#4f9a75,#3c7d5e);--pri-ink:#fff;--pri-line:#356f53;
+  --pri-bg:#efe3cf;--pri-ink:#221a14;--pri-line:#efe3cf;--pri-press:#ddd0ba;--pri-dis:#3e3a36;--pri-dis-ink:#7d7366;
   --blob1:#3a2e22;--blob2:#2a3129;
   --hero-a:#2a1e15;--hero-b:#4a3421;--hero-glow:#6b4a2e;--hero-ink:#f6ead4;--hero-mute:#d0bb98;
   --orn-filter:drop-shadow(0 0 .6px #f1e8d8) drop-shadow(0 0 .6px #f1e8d8);
@@ -102,12 +104,14 @@ button,input{font:inherit;color:inherit}
 /* Buttons */
 .btn{border:1px solid var(--btn-line);background:var(--btn-bg);box-shadow:var(--btn-shadow);padding:0 20px;height:44px;border-radius:12px;transition:transform 90ms ease-out,box-shadow 90ms;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
 @media(hover:hover){.btn:hover{filter:brightness(1.04)}}
-.btn.primary{background:var(--pri-bg);color:var(--pri-ink);border-color:var(--pri-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(20,50,35,.3),0 10px 20px -10px rgba(30,80,55,.6)}
+.btn.primary{background:var(--pri-bg);color:var(--pri-ink);border-color:var(--pri-line);border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:var(--sans);font-weight:600;filter:none}
+.btn.primary:active{background:var(--pri-press);transform:scale(.98);box-shadow:none}
+.btn.primary:disabled,.btn.primary[disabled]{background:var(--pri-dis)!important;color:var(--pri-dis-ink)!important;border-color:transparent!important;opacity:1}
 .btn:active{transform:scale(.97);box-shadow:var(--btn-shadow-press)}
 .btn.small{height:36px;padding:0 14px;font-size:14px}
 .btn svg{width:16px;height:16px;flex:none}
-.btn.xl{height:64px;padding:0 36px;font-size:19px;border-bottom:3px solid var(--btn-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 28px -14px rgba(0,0,0,.7)}
-.btn.xl:active{transform:translateY(2px);}
+.btn.xl{height:64px;padding:0 36px;font-size:19px;border-radius:14px}
+.btn.xl:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 
 /* Hero: full-bleed walnut band */
@@ -308,15 +312,15 @@ footer a{color:var(--ink-2);text-decoration:none;font-weight:600}
     </div>
   </div>
   <div class="row">
-    <div class="rv"><h3>See if you improve.</h3><p>Accuracy and blunders, game after game.</p></div>
+    <div class="rv"><h3>See whether you’re improving.</h3><p>Accuracy and blunders, game after game.</p></div>
     <div class="mock rv" style="--d:80ms"><div class="chart" id="chart"></div></div>
   </div>
   <div class="row">
     <div class="rv"><h3>A plan for the month.</h3><p>Your coach sets goals; you tick them off.</p></div>
     <div class="mock rv" style="--d:80ms">
-      <div class="gl"><div class="gt">Under 1.5 blunders a game<span>1.4</span></div><div class="gbar"><i style="--w:.92;--d:300ms"></i></div></div>
-      <div class="gl"><div class="gt">20 rapid games<span>14/20</span></div><div class="gbar"><i style="--w:.7;--d:380ms"></i></div></div>
-      <div class="gl"><div class="gt">50 of your puzzles<span>32/50</span></div><div class="gbar"><i style="--w:.64;--d:460ms"></i></div></div>
+      <div class="gl"><div class="gt">Blunders a game<span>1.4</span></div><div class="gbar"><i style="--w:.92;--d:300ms"></i></div></div>
+      <div class="gl"><div class="gt">Solve 20 puzzles: Forks<span>14/20</span></div><div class="gbar"><i style="--w:.7;--d:380ms"></i></div></div>
+      <div class="gl"><div class="gt">Daily 5 on 4 days a week<span>3/4</span></div><div class="gbar"><i style="--w:.75;--d:460ms"></i></div></div>
     </div>
   </div>
 </section>
@@ -336,7 +340,6 @@ footer a{color:var(--ink-2);text-decoration:none;font-weight:600}
     <li class="step" id="s2"><div>
       <h3>Download the kit</h3>
       <a class="btn primary" href="tempo-kit.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>tempo-kit.zip</a>
-      <p class="muted">Mac only for now.</p>
     </div></li>
     <li class="step" id="s3"><div>
       <h3>Paste this into Claude Code</h3>
@@ -356,7 +359,7 @@ footer a{color:var(--ink-2);text-decoration:none;font-weight:600}
     <li class="step" id="s4"><div>
       <h3>Wait 10–30 minutes</h3>
       <ul class="tl">
-        <li><b>Stockfish installs</b>Your Mac asks its password once.</li>
+        <li><b>Stockfish installs</b>Your Mac asks for your password once (to install Stockfish).</li>
         <li><b>Games analysed</b>About 100 per format.</li>
         <li><b>Dashboard opens</b>At localhost:8000.</li>
       </ul>
@@ -367,7 +370,7 @@ footer a{color:var(--ink-2);text-decoration:none;font-weight:600}
 <section aria-labelledby="faqh">
   <h2 class="h2 rv" id="faqh">Questions</h2>
   <div class="faq rv">
-    <details><summary>Is my account safe?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes: Tempo only reads public games and never asks for your password.</p></details>
+    <details><summary>Is my account safe?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes: Tempo only reads public games and never asks for your Chess.com password.</p></details>
     <details><summary>Windows?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p>Not yet, Mac only for now.</p></details>
     <details><summary>Can I use it on my phone?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes: host the generated site folder on any static host and add it to your home screen.</p></details>
   </div>
